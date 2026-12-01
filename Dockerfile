@@ -11,7 +11,7 @@
 # node 镜像的 apt 源在构建容器里不可达(deb.debian.org),所以 git 用 alpine/git 提供,固定到 digest 避免浮动标签。
 FROM alpine/git@sha256:27279f417b0d0f6267fe22468fb12ecc2dd84783e6b44a6642d1c31f61e174b7 AS community
 ARG COMMUNITY_REPO=https://github.com/HagiCode-org/hagitask-community-packages.git
-ARG COMMUNITY_ATTEMPTS=5
+ARG COMMUNITY_ATTEMPTS=8
 ENV GIT_TERMINAL_PROMPT=0
 COPY community-packages.commit /community-packages.commit
 # 网络到 GitHub 时断时续,fetch 失败就等待后重试;SHA 不合法、数据目录缺失都直接失败。
@@ -27,7 +27,7 @@ RUN set -eu; \
       if [ "$i" -ge "$COMMUNITY_ATTEMPTS" ]; then \
         echo "fetch of $sha from $COMMUNITY_REPO failed after $COMMUNITY_ATTEMPTS attempts" >&2; exit 1; \
       fi; \
-      echo "community fetch attempt $i failed, retrying in 15s" >&2; i=$((i + 1)); sleep 15; \
+      echo "community fetch attempt $i failed, retrying in 20s" >&2; i=$((i + 1)); sleep 20; \
     done; \
     git checkout -q --detach "$sha"; \
     if [ "$(git rev-parse HEAD)" != "$sha" ]; then echo "checkout is not $sha" >&2; exit 1; fi; \
