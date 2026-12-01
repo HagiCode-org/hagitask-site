@@ -20,6 +20,14 @@ Visit the site: https://tasks.hagicode.com/
 - [Usage guide](https://docs.hagicode.com/guides/hagitask/usage/)
 - [Community contribution guide](https://docs.hagicode.com/guides/hagitask/community/)
 
+## Container image
+
+`Dockerfile` builds the static site and serves `dist/` with nginx on port 80. Health check path: `/`.
+
+- The site has no data directory: no bind mounts and no runtime environment variables.
+- The build fetches the Community content at the exact commit in `community-packages.commit` from `COMMUNITY_REPO` (default: the GitHub repository), so it needs GitHub reachable from the build host.
+- Build arguments, all optional: `NPM_REGISTRY` (npm source, default public), `COMMUNITY_REPO`, `HAGILIGHT_BUILD_BRANCH` (footer branch name). `SOURCE_COMMIT` is supplied by Coolify and fills the footer commit.
+
 ## Related repositories
 
 - Community packages source: `hagitask-community-packages` (`https://github.com/HagiCode-org/hagitask-community-packages`)

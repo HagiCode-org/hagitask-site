@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # [INTRANET-ONLY] 本机 Coolify 部署用。提交的默认值都是公网地址(npm 官方源、GitHub 上的 Community 仓库)。
 # 局域网镜像地址不写进本文件: scripts/check-registry-neutrality.mjs(deploy-gh-pages 工作流里的 check:registry)会拒绝 Dockerfile 里的私有镜像地址。
-# 需要时在 Coolify 的构建变量里覆盖下面的 ARG: NPM_REGISTRY、COMMUNITY_REPO。
+# 需要时在 Coolify 的构建变量里覆盖下面的 ARG: NPM_REGISTRY、COMMUNITY_REPO。HAGILIGHT_BUILD_BRANCH 可选(页脚的分支名)。SOURCE_COMMIT 由 Coolify 提供。
 #
 # hagitask-site 的静态站点 Dockerfile(pnpm + Node 构建,nginx 提供)。形状沿用 localcool 的 static-site 模板和 site 仓库的 Dockerfile,
 # 构建顺序与 deploy-gh-pages.yml 一致: build -> stage:schemas -> verify。schemas 进入 dist/,因为线上的 $schema 引用指向 /schemas/。
@@ -54,6 +54,12 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 COPY --from=community /community /community
 ENV HAGITASK_COMMUNITY_SOURCE_DIR=/community
+# 页脚的分支和提交(hagilight)读 HAGILIGHT_BUILD_BRANCH / HAGILIGHT_BUILD_COMMIT,缺省时才读 git。.dockerignore 排除了 .git,
+# 所以这里从构建参数传入。SOURCE_COMMIT 是 Coolify 构建时提供的被构建提交;为空时页脚显示 unknown(不报错)。
+ARG SOURCE_COMMIT=
+ARG HAGILIGHT_BUILD_BRANCH=
+ENV HAGILIGHT_BUILD_COMMIT=${SOURCE_COMMIT} \
+    HAGILIGHT_BUILD_BRANCH=${HAGILIGHT_BUILD_BRANCH}
 RUN if [ ! -d "$HAGITASK_COMMUNITY_SOURCE_DIR/data" ]; then \
       echo "Community data/ missing at $HAGITASK_COMMUNITY_SOURCE_DIR" >&2; exit 1; \
     fi
