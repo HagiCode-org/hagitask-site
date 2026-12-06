@@ -20,6 +20,21 @@ Visit the site: https://tasks.hagicode.com/
 - [Usage guide](https://docs.hagicode.com/guides/hagitask/usage/)
 - [Community contribution guide](https://docs.hagicode.com/guides/hagitask/community/)
 
+## Development
+
+Requires Node.js 24+ and pnpm (pinned in `package.json`).
+
+```bash
+pnpm install
+pnpm run dev        # dev server on port 43210 (override with PORT_WEBSITE)
+pnpm run build      # static build into dist/
+pnpm run verify     # check the built output (run after build)
+pnpm run typecheck
+pnpm test
+```
+
+`pnpm run build` reads the community content from `HAGITASK_COMMUNITY_SOURCE_DIR`, a sibling `../hagitask-community-packages/` checkout, or a local `community-packages/` checkout. See `AGENTS.md`.
+
 ## Container image
 
 `Dockerfile` builds the static site and serves `dist/` with nginx on port 80. Health check path: `/`.
