@@ -62,6 +62,13 @@ node scripts/assert-sync-config.mjs   # 校验同步工作流配置
 - `BaseLayout.astro` 使用 Hagilight SEO Head 生成页面级 canonical、description、Open Graph 与 Twitter 元数据；双语内容共用 URL，不要添加虚假的 locale alternates。外链警告页保留 noindex 元数据，但不配置站点级 sitemap 过滤。
 - 新增外部链接必须使用 `target="_blank"` 时按目标分类设置 `rel`：同源或第一方（`hagicode.com`、`*.hagicode.com`、`github.com/HagiCode-org`）使用 `rel="noopener"`，**不得**使用 `noreferrer`；第三方使用 `rel="noopener noreferrer"`；同标签页链接不设置策略 `rel`。分类实现见 `src/lib/external-links.ts` 的 `isFirstPartyUrl()`，必须按解析后的 host 匹配，不要用子串匹配。详见 `docs/external-links.md`。不要修改 Referrer-Policy，也不要引入 `unsafe-url`。推广由 Hagilight banner 管理，不要添加独立的本地 promotion mount 或 loader。
 
+## Git 工作流
+
+- 工作流形态：`local-hub-source-2way`（见 `hagi:repo-workflow` 技能）。`origin` 是 NAS 上的 hub，`github` 是公开主机。
+- 在 `main` 上提交；推送前先执行 `git pull --rebase origin main`，再执行 `git push origin main`。
+- `.gitea/workflows/sync-main-2way.yml` 在 push、每 30 分钟和手动触发时双向同步 `main`：快进或合并，从不强制覆盖。合并冲突时该运行失败，需在本地执行 `git pull github main`，解决冲突后推送到 `origin main`。
+- 不要 force-push，也不要直接推送到 `github` 远端。
+
 ## Package management
 
 - The repository uses pnpm, pinned in `package.json` `packageManager`. Run `corepack enable` once, then `pnpm install`. `pnpm-lock.yaml` is the only lockfile; do not commit `package-lock.json`.
