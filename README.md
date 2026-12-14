@@ -41,7 +41,7 @@ pnpm test
 
 - The site has no data directory: no bind mounts and no runtime environment variables.
 - The build fetches the Community content at the exact commit in `community-packages.commit` from `COMMUNITY_REPO` (default: the GitHub repository), so it needs GitHub reachable from the build host.
-- Build arguments, all optional: `NPM_REGISTRY` (npm source, default public), `COMMUNITY_REPO`, `HAGILIGHT_BUILD_BRANCH` (footer branch name). `SOURCE_COMMIT` is supplied by Coolify and fills the footer commit.
+- Build arguments, all optional: `NPM_REGISTRY` (npm source, default public), `COMMUNITY_REPO`, `HAGILIGHT_BUILD_BRANCH` (footer branch name). `SOURCE_COMMIT` is supplied by Coolify and fills the footer commit. Four more have defaults: `COMMUNITY_ATTEMPTS` (default 8) and `BUILD_ATTEMPTS` (default 3) are retry counts, `PNPM_VERSION` (default 12.16.1) pins pnpm, and `DIST_DIR` (default `dist`) names the folder nginx serves.
 
 ## Related repositories
 
