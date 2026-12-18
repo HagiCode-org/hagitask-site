@@ -27,6 +27,7 @@ pnpm run verify     # 校验发布产物（index/detail Schema、ZIP 摘要、UR
 pnpm run stage:schemas  # 把 @hagicode/hagitask 的 Schema 复制到 dist/schemas/
 pnpm test           # node --test "test/**/*.test.mjs"
 pnpm run check:registry  # 注册表中立性检查（部署工作流与本地均应通过）
+pnpm run test:registry   # 注册表中立性的单元测试（文件在 scripts/，不被 pnpm test 收录）
 node scripts/assert-sync-config.mjs   # 校验同步工作流配置
 ```
 
@@ -44,7 +45,7 @@ node scripts/assert-sync-config.mjs   # 校验同步工作流配置
 ## Schema 发布
 
 - 站点把 HagiTask 的 9 份权威 Schema 发布到 `/schemas/**`，公开根地址为 `https://tasks.hagicode.com/schemas/`，路径与源码目录一一对应。
-- 发布来源由 deploy 工作流在构建阶段 `shallow clone` 精确 Community commit 到 runner 临时目录并暴露 `HAGITASK_COMMUNITY_SOURCE_DIR`；Schema 从已安装的 `@hagicode/hagitask@0.3.0` 经 `pnpm run stage:schemas` 复制到 `dist/schemas/`。
+- 发布来源由 deploy 工作流在构建阶段把精确 Community commit 取到 runner 临时目录（`git clone --filter=blob:none --no-checkout` 后 `git fetch --depth 1 origin <sha>`）并暴露 `HAGITASK_COMMUNITY_SOURCE_DIR`；Schema 从已安装的 `@hagicode/hagitask@0.3.0` 经 `pnpm run stage:schemas` 复制到 `dist/schemas/`。
 - 不要把 Schema 复制进站点源码；`scripts/schema-payload.mjs` 的 `EXPECTED_SCHEMA_PATHS` 是发布契约，新增或删除权威 Schema 时同步更新它和 `test/schema-payload.test.mjs`。
 
 ## 注意事项
@@ -52,6 +53,10 @@ node scripts/assert-sync-config.mjs   # 校验同步工作流配置
 - 修改 `astro.config.mjs` 的 `site` 字段会改变 sitemap 与 canonical URL，部署前需确认。
 - 不要将构建产物（`dist/`、`.astro/`）提交进仓库。
 - 不要手工修改 `community-packages.commit`，也不要把本地 `community-packages/` checkout 提交进仓库；同步状态由 `Sync Community Content` 工作流负责写入。
+- `Dockerfile` 的构建顺序（build → `stage:schemas` → `verify`）与 `deploy-gh-pages.yml` 一致，改其中一处时同步另一处。
+- `Dockerfile` 依赖层只复制 `package.json`、`pnpm-lock.yaml`、`pnpm-workspace.yaml`；漏掉 `pnpm-workspace.yaml` 会让 `--frozen-lockfile` 失败或装出另一棵树。
+- 局域网镜像地址不写进 `Dockerfile` 或任何被跟踪文件；需要时只通过 Coolify 构建变量覆盖 `NPM_REGISTRY`、`COMMUNITY_REPO`。`check:registry` 会拒绝私有镜像地址。
+- 运行镜像的 nginx 配置不加 `try_files`，未知路径保持 404（仅在存在 `404.html` 时才启用错误页），见 `Dockerfile` 注释。
 
 ## 共享站点壳层
 
