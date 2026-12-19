@@ -86,17 +86,21 @@ jobs:
           RECORDED_COMMIT: ${{ steps.commits.outputs.recorded }}
         run: |
           set -euo pipefail
-          echo "Triggering ${DEPLOY_WORKFLOW} for Community commit ${SOURCE_COMMIT}"
+          # Remember the newest existing deploy run first. Run ids only grow, so the run we
+          # trigger is the first workflow_dispatch run newer than this id. Taking "the latest
+          # run" right after dispatch can pick up an older run that is still listed (race).
+          before_id="$(gh run list --repo "${GITHUB_REPOSITORY}" --workflow="${DEPLOY_WORKFLOW}" --branch=main --limit=1 --json=databaseId --jq '.[0].databaseId // 0')"
+          echo "Triggering ${DEPLOY_WORKFLOW} for Community commit ${SOURCE_COMMIT} (previous run id: ${before_id})"
           gh workflow run "${DEPLOY_WORKFLOW}" \
             --repo "${GITHUB_REPOSITORY}" \
             --ref main \
             -f community_commit="${SOURCE_COMMIT}"
 
-          # Locate the run we just triggered (most recent run of the deploy workflow on main).
+          # Locate the run we just triggered: the oldest new workflow_dispatch run after before_id.
           deadline=$(( $(date +%s) + 600 ))
           run_id=""
           while [ -z "${run_id}" ]; do
-            run_id="$(gh run list --repo "${GITHUB_REPOSITORY}" --workflow="${DEPLOY_WORKFLOW}" --branch=main --limit=1 --json=databaseId --jq '.[0].databaseId // empty')"
+            run_id="$(gh run list --repo "${GITHUB_REPOSITORY}" --workflow="${DEPLOY_WORKFLOW}" --branch=main --limit=20 --json=databaseId,event --jq "[.[] | select(.event == \"workflow_dispatch\" and .databaseId > ${before_id}) | .databaseId] | min // empty")"
             if [ -z "${run_id}" ]; then
               if [ "$(date +%s)" -gt "${deadline}" ]; then
                 echo "::error::Timed out waiting for the deploy run to appear."
