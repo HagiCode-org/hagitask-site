@@ -28,7 +28,8 @@ Requires Node.js 24+ and pnpm (pinned in `package.json`).
 pnpm install
 pnpm run dev        # dev server on port 43210 (override with PORT_WEBSITE)
 pnpm run build      # static build into dist/
-pnpm run verify     # check the built output (run after build)
+pnpm run stage:schemas  # copy the HagiTask schemas into dist/schemas/
+pnpm run verify     # check the built output (run after build and stage:schemas)
 pnpm run typecheck
 pnpm test
 ```
