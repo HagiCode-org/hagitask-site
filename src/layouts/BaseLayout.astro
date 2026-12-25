@@ -3,6 +3,8 @@ import Header from '@/components/Header.astro';
 import Analytics51LA from '@hagicode/hagilight-core/Analytics51LA';
 import Footer from '@hagicode/hagilight-core/Footer';
 import GoogleAnalytics from '@hagicode/hagilight-core/GoogleAnalytics';
+import CookieConsent from '@hagicode/hagilight-core/CookieConsent';
+import PostHog from '@hagicode/hagilight-core/PostHog';
 import PromotoBanner from '@hagicode/hagilight-core/PromotoBanner';
 import SEOHead from '@hagicode/hagilight/SEOHead';
 import '@/styles/site-shell.css';
@@ -44,15 +46,17 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
         root.dataset.theme = theme;
       })();
     </script>
-    <Analytics51LA siteId="L6b88a5yK4h2Xnci" />
-    <GoogleAnalytics measurementId="G-EN03FMT2Q4" />
+    <Analytics51LA siteId="L6b88a5yK4h2Xnci" consent={true} />
+    <PostHog framework="astro" consent={true} />
+    <GoogleAnalytics measurementId="G-EN03FMT2Q4" consent={true} />
   </head>
   <body>
     <Header />
     <slot />
     <PromotoBanner locale="en-US" />
-    <Footer locale="en-US" />
-    <template id="footer-zh-template"><Footer locale="zh-CN" /></template>
+    <Footer consent locale="en-US" />
+    <CookieConsent providers={['googleAnalytics', 'fiftyOneLa', 'posthog']} locale="en-US" />
+    <template id="footer-zh-template"><Footer consent locale="zh-CN" /></template>
     <script is:inline>
       (() => {
         const root = document.documentElement;

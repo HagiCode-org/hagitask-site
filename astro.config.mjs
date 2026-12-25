@@ -26,6 +26,7 @@ export default defineConfig({
     mdx(),
     communityPackages(),
     hagilight({
+      analytics: { posthog: { enabled: false } },
       rss: {
         locales: {
           root: { lang: 'en' },

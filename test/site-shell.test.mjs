@@ -9,8 +9,8 @@ const read = (file) => fs.readFileSync(path.join(root, 'src', file), 'utf8');
 test('BaseLayout mounts one shared footer and promotion banner with synchronized preferences', () => {
   const layout = read('layouts/BaseLayout.astro');
   assert.match(layout, /<Header \/>/);
-  assert.match(layout, /<Footer locale="en-US" \/>/);
-  assert.match(layout, /<template id="footer-zh-template"><Footer locale="zh-CN" \/>/);
+  assert.match(layout, /<Footer consent locale="en-US" \/>/);
+  assert.match(layout, /<template id="footer-zh-template"><Footer consent locale="zh-CN" \/>/);
   assert.match(layout, /<PromotoBanner locale="en-US" \/>/);
   assert.match(layout, /hagitask-locale/);
   assert.match(layout, /hagitask-theme/);
@@ -55,8 +55,8 @@ test('first-party classification follows the shared link policy by parsed host',
 test('shared footer uses Hagilight default links without a site-specific link configuration', () => {
   const layout = read('layouts/BaseLayout.astro');
   assert.match(layout, /import Footer from '@hagicode\/hagilight-core\/Footer'/);
-  assert.match(layout, /<Footer locale="en-US" \/>/);
-  assert.match(layout, /<Footer locale="zh-CN" \/>/);
+  assert.match(layout, /<Footer consent locale="en-US" \/>/);
+  assert.match(layout, /<Footer consent locale="zh-CN" \/>/);
   assert.doesNotMatch(layout, /extraLinks|overrides|removeLinks|<Footer[^>]*siteId/);
   assert.equal(fs.existsSync(path.join(root, 'src/config/hagilight-footer.ts')), false);
 });
