@@ -60,6 +60,7 @@ node scripts/assert-sync-config.mjs   # 校验同步工作流配置
 
 ## 共享站点壳层
 
+- 分析脚本（GA、51LA、PostHog）在 `BaseLayout.astro` 中以 `consent={true}` 渲染，并配有 `CookieConsent`，访客同意后才加载。`astro.config.mjs` 中 `hagilight()` 设置了 `analytics.posthog.enabled: false`，PostHog 由 `BaseLayout.astro` 直接渲染，不要再让 hagilight 注入一份。
 - `BaseLayout.astro` 统一挂载 `Header`、使用 `@hagicode/hagilight-core` 的 `Footer` 与 `PromotoBanner`，并集中管理 `hagitask-locale`、`hagitask-theme` 偏好。切换语言时保留同一个 Footer 节点。
 - 页面内容使用 `--max-width`、`--content-gap`、`--color-surface` 和 `--color-border` 等共享 token；双语文案继续使用 `.locale-en` / `.locale-zh`。
 - `astro.config.mjs` 注册 `mdx()`、本地 `communityPackages()`（`src/integrations/communityPackages.ts`）与 `hagilight()` 集成；`@hagicode/hagilight` / `hagilight-core` 以精确版本固定，升级时两者同步。
