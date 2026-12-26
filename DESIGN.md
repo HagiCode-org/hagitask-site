@@ -2,15 +2,15 @@
 name: HagiTask Community
 description: A focused bilingual catalog for discovering reusable HagiCode workflows across dark and light themes.
 colors:
-  bg: "#000000"
-  fg: "#FFFFFF"
-  muted: "#A0A0A0"
+  bg: "#0C1316"
+  fg: "#EDF5F8"
+  muted: "#A1B1B8"
   accent: "#FAFF69"
   accent-secondary: "#166534"
   accent-surface: "#FAFF69"
   light-accent-surface: "#BBF7D0"
-  card: "#141414"
-  border: "#414141"
+  card: "#172025"
+  border: "#5B8192"
 typography:
   display:
     fontFamily: "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
@@ -86,11 +86,11 @@ The palette is an intentionally restrained dual-theme system: neutral surfaces e
 - **Light Green Surface** (`#BBF7D0`): Light-theme backgrounds for primary actions and active controls, paired with dark text.
 
 ### Neutral
-- **Console Black** (`#0B0D12`): Global page background.
-- **Cloud White** (`#E6E8EE`): Primary text and high-emphasis controls.
-- **Steel Gray** (`#9AA3B2`): Supporting copy, versions, filters, and secondary metadata.
-- **Frosted Card** (`#FFFFFF05`): Task-card surface.
-- **Soft Divider** (`#FFFFFF14`): Card, input, and ghost-control borders.
+- **Console Black** (`#0C1316`): Global page background.
+- **Cloud White** (`#EDF5F8`): Primary text and high-emphasis controls.
+- **Steel Gray** (`#A1B1B8`): Supporting copy, versions, filters, and secondary metadata.
+- **Frosted Card** (`#172025`): Task-card surface.
+- **Soft Divider** (`#5B8192`): Card, input, and ghost-control borders.
 
 ### Named Rules
 
@@ -144,7 +144,7 @@ The system is flat by default. Separation comes from translucent fills, thin whi
 
 ### Task Cards
 - **Corner Style:** `1rem` radius with `1.5rem` internal padding.
-- **Background:** Frosted Card (`#FFFFFF05`) with a Soft Divider border.
+- **Background:** Frosted Card (`#172025`) with a Soft Divider border.
 - **Content Order:** Localized task name, version, localized summary, compatibility metadata, tags, then detail link.
 - **Hover / Focus:** Border shifts toward `rgba(109, 139, 255, 0.5)` and the card moves up `2px`; the detail link remains a text action with an underline on hover.
 
@@ -162,7 +162,7 @@ The system is flat by default. Separation comes from translucent fills, thin whi
 - **Do** use compact metadata and pill tags to support scanning without competing with task titles.
 
 ### Don't:
-- **Don't** replace Console Black (`#0B0D12`) with bright white or mid-gray page surfaces.
+- **Don't** replace Console Black (`#0C1316`) with bright white or mid-gray page surfaces.
 - **Don't** spread accent gradients across cards, metadata, or large body-copy areas.
 - **Don't** add large persistent shadows, glassmorphism blur, glowing particles, or neon AI-tool styling.
 - **Don't** rely on color alone to communicate a selected filter, focus state, or locale.
