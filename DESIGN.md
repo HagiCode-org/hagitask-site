@@ -82,14 +82,14 @@ The palette is an intentionally restrained dual-theme system: neutral surfaces e
 
 ### Primary
 - **Signal Yellow** (`#FAFF69`): Dark-theme primary action surface, focus accent, and active-state emphasis.
-- **Operations Green** (`#166534`): Light-theme interactive accent, dark-theme secondary gradient stop, and metadata emphasis.
+- **Operations Green** (`#166534`): Light-theme interactive accent and metadata emphasis.
 - **Light Green Surface** (`#BBF7D0`): Light-theme backgrounds for primary actions and active controls, paired with dark text.
 
 ### Neutral
 - **Console Black** (`#0C1316`): Global page background.
 - **Cloud White** (`#EDF5F8`): Primary text and high-emphasis controls.
 - **Steel Gray** (`#A1B1B8`): Supporting copy, versions, filters, and secondary metadata.
-- **Frosted Card** (`#172025`): Task-card surface.
+- **Card** (`#172025` in dark mode, near-white in light mode): Task-card surface.
 - **Soft Divider** (`#5B8192`): Card, input, and ghost-control borders.
 
 ### Named Rules
@@ -98,7 +98,7 @@ The palette is an intentionally restrained dual-theme system: neutral surfaces e
 
 **The Theme-Contrast Rule.** Light-theme green surfaces use dark text; dark-theme accent surfaces use the established dark foreground.
 
-**The Surface-Stays-Quiet Rule.** Cards use subtle white transparency and borders rather than opaque gray panels, gradients, or stacked shadows.
+**The Surface-Stays-Quiet Rule.** Cards use an opaque surface and a thin border rather than gradients or stacked shadows.
 
 ## Typography
 
@@ -109,7 +109,7 @@ The palette is an intentionally restrained dual-theme system: neutral surfaces e
 **Character:** The system stack keeps Latin and Simplified Chinese text equally legible while preserving a clean, native-feeling product interface. Weight and color, rather than decorative typefaces, establish hierarchy.
 
 ### Hierarchy
-- **Display** (800, `clamp(2rem, 5vw, 3.25rem)`, `1.2`): Community page hero title; rendered with the foreground-to-accent gradient.
+- **Display** (800, `clamp(2rem, 5vw, 3.25rem)`, `1.2`): Community page hero title, set in the foreground color with no gradient.
 - **Card Title** (700, `1.15rem`, `1.25`): Task name at the start of each result card.
 - **Body** (400, `1rem`, `1.6`): General copy and localized task summaries.
 - **Metadata** (400, `0.85rem`, `1.6`): Category, agent, skills, and CLI labels in compact card rows.
@@ -144,7 +144,7 @@ The system is flat by default. Separation comes from translucent fills, thin whi
 
 ### Task Cards
 - **Corner Style:** `1rem` radius with `1.5rem` internal padding.
-- **Background:** Frosted Card (`#172025`) with a Soft Divider border.
+- **Background:** Opaque card surface (`#172025` in dark mode, near-white in light mode) with a Soft Divider border.
 - **Content Order:** Localized task name, version, localized summary, compatibility metadata, tags, then detail link.
 - **Hover / Focus:** Border shifts toward `rgba(109, 139, 255, 0.5)` and the card moves up `2px`; the detail link remains a text action with an underline on hover.
 
