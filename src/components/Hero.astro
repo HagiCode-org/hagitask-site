@@ -34,8 +34,8 @@ const {
     min-height: 70vh;
     padding: 4rem 1.5rem;
     background:
-      radial-gradient(60% 60% at 50% 0%, rgba(109, 139, 255, 0.18), transparent 70%),
-      radial-gradient(50% 50% at 80% 30%, rgba(139, 92, 246, 0.14), transparent 70%);
+      radial-gradient(60% 60% at 50% 0%, color-mix(in srgb, var(--command-blue) 18%, transparent), transparent 70%),
+      radial-gradient(50% 50% at 80% 30%, color-mix(in srgb, var(--ai-queued) 14%, transparent), transparent 70%);
   }
 
   .hero__inner {
@@ -45,7 +45,7 @@ const {
 
   .hero__eyebrow {
     margin: 0 0 1rem;
-    color: var(--color-accent);
+    color: var(--primary-text);
     font-size: 0.875rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -91,12 +91,12 @@ const {
   }
 
   .hero__btn--primary {
-    background: linear-gradient(120deg, var(--color-accent-surface), var(--color-accent-2));
+    background: var(--color-accent-surface);
     color: var(--color-on-accent);
   }
 
   .hero__btn--ghost {
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid var(--border);
     color: var(--color-fg);
   }
 </style>

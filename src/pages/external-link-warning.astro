@@ -89,10 +89,10 @@ const opener = resolved && isFirstPartyUrl(resolved.url) ? 'noopener' : 'noopene
 <style>
   .warning-page { min-height: 55vh; display: grid; place-items: center; padding: var(--content-gap) 1rem; }
   .warning-card { width: min(100%, 44rem); padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
-  .warning-card__eyebrow { margin: 0 0 .75rem; color: var(--color-accent); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .warning-card__eyebrow { margin: 0 0 .75rem; color: var(--primary-text); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
   .warning-card h1 { margin: 0 0 1rem; font-size: clamp(1.7rem, 5vw, 2.5rem); }
   .warning-card__intro, .warning-card__note { color: var(--color-muted); }
-  .warning-card__target { margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--color-border); border-radius: var(--radius); color: var(--color-accent); overflow-wrap: anywhere; word-break: break-word; }
+  .warning-card__target { margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--color-border); border-radius: var(--radius); color: var(--primary-text); overflow-wrap: anywhere; word-break: break-word; }
   .warning-card__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
   .warning-card__button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .65rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius); cursor: pointer; text-decoration: none; }
   .warning-card__button--primary { background: var(--color-accent-surface); color: var(--color-on-accent); }

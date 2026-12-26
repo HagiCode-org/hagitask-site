@@ -10,11 +10,13 @@
 .hagilight-footer {
   --hagilight-footer-border: var(--color-border);
   --hagilight-footer-color: var(--color-muted);
+  /* Without this, hagilight-core fades its summary to 72% of the text colour, which drops below 4.5:1 in light mode. */
+  --hagilight-footer-muted: var(--color-muted);
   color: var(--color-muted);
 }
 
 .hagilight-footer h2 {
-  color: var(--color-accent);
+  color: var(--primary-text);
 }
 
 .hagilight-footer a {
@@ -28,7 +30,7 @@
   --sl-color-bg: var(--color-surface);
   --sl-color-bg-sidebar: var(--color-bg);
   --sl-color-bg-nav: var(--color-surface);
-  --sl-color-black: #000;
+  --sl-color-black: var(--fx-black);
   --sl-color-gray-1: var(--color-fg);
   --sl-color-gray-2: var(--color-muted);
   --sl-color-gray-5: var(--color-border);
@@ -40,10 +42,6 @@
 
 .hagilight-promoto .hagilight-promoto__cta {
   color: var(--color-on-accent);
-}
-
-html[data-theme='light'] .hagilight-promoto .hagilight-promoto__cta {
-  color: #fff;
 }
 
 .hagilight-promoto__shell {

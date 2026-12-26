@@ -569,15 +569,11 @@ const safeJson = JSON.stringify(samples).replace(/</g, '\\u003c');
   }
 
   .sheet[data-state='verified'] .sheet__status {
-    color: var(--color-accent);
+    color: var(--primary-text);
   }
 
   .sheet[data-state='mismatch'] .sheet__status {
-    color: #ff6b6b;
-  }
-
-  :global(html[data-theme='light']) .sheet[data-state='mismatch'] .sheet__status {
-    color: #b42318;
+    color: var(--destructive);
   }
 
   .sheet__status [data-for] {
@@ -682,7 +678,7 @@ const safeJson = JSON.stringify(samples).replace(/</g, '\\u003c');
   .files :global(svg) {
     flex: none;
     fill: none;
-    stroke: var(--color-accent);
+    stroke: var(--primary);
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -825,7 +821,7 @@ const safeJson = JSON.stringify(samples).replace(/</g, '\\u003c');
   }
 
   .sheet__links a:hover {
-    color: var(--color-accent);
+    color: var(--primary-text);
     text-decoration-color: currentColor;
   }
 
