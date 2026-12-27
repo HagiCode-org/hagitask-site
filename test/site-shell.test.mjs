@@ -45,7 +45,7 @@ test('first-party classification follows the shared link policy by parsed host',
     'https://nothagicode.com/',
     'https://example.com/hagicode.com',
     'https://github.com/HagiCode-org-fake/site',
-    'https://discord.gg/qY662sJK',
+    'https://discord.gg/b5kDHUcUZY',
     'https://apps.microsoft.com/detail/9N3PM0N3SVDW',
   ];
   for (const href of firstParty) assert.equal(isFirstPartyUrl(new URL(href)), true, href);
