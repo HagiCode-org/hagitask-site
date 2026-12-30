@@ -1,4 +1,5 @@
 ---
+import { DEFAULT_GOOGLE_ANALYTICS_ID, DEFAULT_FIFTY_ONE_LA_ID } from '@hagicode/hagilight-core/analytics-setup';
 import Header from '@/components/Header.astro';
 import Analytics51LA from '@hagicode/hagilight-core/Analytics51LA';
 import Footer from '@hagicode/hagilight-core/Footer';
@@ -48,9 +49,9 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
         root.classList.toggle('dark', theme === 'dark');
       })();
     </script>
-    <Analytics51LA siteId="L6b88a5yK4h2Xnci" consent={true} />
+    <Analytics51LA siteId={DEFAULT_FIFTY_ONE_LA_ID} consent={true} />
     <PostHog framework="astro" consent={true} />
-    <GoogleAnalytics measurementId="G-EN03FMT2Q4" consent={true} />
+    <GoogleAnalytics measurementId={DEFAULT_GOOGLE_ANALYTICS_ID} consent={true} />
   </head>
   <body>
     <Header />
