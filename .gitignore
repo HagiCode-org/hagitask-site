@@ -30,3 +30,13 @@ yarn-error.log*
 .DS_Store
 # Local deja session-rule export (auto-extracted from agent sessions; not committed)
 .deja/
+
+# macOS
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+__MACOSX/
