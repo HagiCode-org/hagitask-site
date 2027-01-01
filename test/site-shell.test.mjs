@@ -21,14 +21,26 @@ test('BaseLayout mounts one shared footer and promotion banner with synchronized
   assert.match(layout, /new Event\('astro:page-load'\)/);
 });
 
-test('Header exposes accessible desktop and mobile controls', () => {
+test('Header uses the shared Hagilight header with the site storage keys and links', () => {
   const header = read('components/Header.astro');
-  assert.match(header, /aria-expanded="false"/);
-  assert.match(header, /aria-controls="mobile-navigation"/);
-  assert.match(header, /data-theme-toggle/);
-  assert.match(header, /data-locale-toggle="en-US"/);
-  assert.match(header, /href="https:\/\/github\.com\/HagiCode-org\/hagitask" target="_blank" rel="noopener"/);
-  assert.doesNotMatch(header, /noreferrer/);
+  const nav = read('lib/site-nav.ts');
+  assert.match(header, /import Header from '@hagicode\/hagilight\/Header'/);
+  assert.match(header, /<Header[\s\S]*\/>/);
+  assert.match(header, /languageStorageKey="hagitask-locale"/);
+  assert.match(header, /storageKey: 'hagitask-theme'/);
+  assert.match(header, /modes: \['light', 'dark'\]/);
+  assert.match(nav, /href: 'https:\/\/github\.com\/HagiCode-org\/hagitask', external: true/);
+  assert.match(nav, /href: '\/schemas\/'/);
+  // The header has no hand-written controls left.
+  assert.doesNotMatch(header, /data-theme-toggle|data-locale-toggle|data-menu-toggle|site-header/);
+});
+
+test('language switch in place follows hagilight:languagechange and keeps the stored locale', () => {
+  const layout = read('layouts/BaseLayout.astro');
+  assert.match(layout, /addEventListener\('hagilight:languagechange'/);
+  assert.match(layout, /event\.detail\.lang/);
+  assert.match(layout, /localStorage\.setItem\('hagitask-locale', locale\)/);
+  assert.doesNotMatch(layout, /data-locale-toggle|data-theme-toggle|data-mobile-navigation/);
 });
 
 test('first-party classification follows the shared link policy by parsed host', async () => {

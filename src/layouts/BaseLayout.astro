@@ -1,6 +1,7 @@
 ---
 import { DEFAULT_GOOGLE_ANALYTICS_ID, DEFAULT_FIFTY_ONE_LA_ID } from '@hagicode/hagilight-core/analytics-setup';
 import Header from '@/components/Header.astro';
+import { SITE_NAV } from '@/lib/site-nav';
 import Analytics51LA from '@hagicode/hagilight-core/Analytics51LA';
 import Footer from '@hagicode/hagilight-core/Footer';
 import GoogleAnalytics from '@hagicode/hagilight-core/GoogleAnalytics';
@@ -60,7 +61,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
     <Footer consent locale="en-US" />
     <CookieConsent providers={['googleAnalytics', 'fiftyOneLa', 'posthog']} locale="en-US" />
     <template id="footer-zh-template"><Footer consent locale="zh-CN" /></template>
-    <script is:inline>
+    <script is:inline define:vars={{ navCopy: SITE_NAV }}>
       (() => {
         const root = document.documentElement;
         const footer = document.querySelector('footer.hagilight-footer');
@@ -68,6 +69,25 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
         const englishFooter = footer?.innerHTML ?? '';
         const chineseFooter = footerTemplate?.content.querySelector('footer')?.innerHTML ?? englishFooter;
         const banner = document.querySelector('hagilight-promoto-banner');
+        // The shared header renders its labels in the build locale. These follow a switch made in place.
+        const syncHeader = (locale) => {
+          document.querySelectorAll('.hagilight-header__nav a, .hagilight-header__mobile nav a').forEach((link) => {
+            const entry = navCopy.find((item) => item.href === link.getAttribute('href'));
+            if (entry) link.textContent = entry.label[locale];
+          });
+          const menu = document.querySelector('.hagilight-header__languages');
+          if (!menu) return;
+          const summary = menu.querySelector('summary');
+          menu.querySelectorAll('[data-lang]').forEach((item) => {
+            if (item.dataset.lang !== locale) {
+              item.removeAttribute('aria-current');
+              return;
+            }
+            item.setAttribute('aria-current', 'true');
+            summary.querySelector('span').textContent = item.textContent;
+            summary.setAttribute('aria-label', `${summary.dataset.label}: ${item.textContent}`);
+          });
+        };
         const setLocale = (locale) => {
           if (locale !== 'en-US' && locale !== 'zh-CN') return;
           root.dataset.locale = locale; root.lang = locale;
@@ -79,38 +99,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
             banner.dataset.locale = locale;
             document.dispatchEvent(new Event('astro:page-load'));
           }
-          document.querySelectorAll('[data-locale-toggle]').forEach((button) => button.setAttribute('aria-pressed', button.dataset.localeToggle === locale ? 'true' : 'false'));
+          syncHeader(locale);
           try { localStorage.setItem('hagitask-locale', locale); } catch {}
         };
-        const setTheme = (theme) => {
-          if (theme !== 'dark' && theme !== 'light') return;
-          root.dataset.theme = theme;
-          root.classList.toggle('dark', theme === 'dark');
-          const button = document.querySelector('[data-theme-toggle]');
-          button?.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-          button?.setAttribute('aria-label', theme === 'light' ? 'Use dark theme' : 'Use light theme');
-          try { localStorage.setItem('hagitask-theme', theme); } catch {}
-        };
-        setLocale(root.dataset.locale || 'en-US'); setTheme(root.dataset.theme || 'dark');
-        document.addEventListener('click', (event) => {
-          const target = event.target;
-          if (!(target instanceof Element)) return;
-          const locale = target.closest('[data-locale-toggle]')?.getAttribute('data-locale-toggle');
-          if (locale) setLocale(locale);
-          if (target.closest('[data-theme-toggle]')) setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
-          const menu = document.querySelector('[data-mobile-navigation]');
-          const toggle = target.closest('[data-menu-toggle]');
-          const close = target.closest('[data-menu-close]') || target.closest('[data-mobile-navigation] a');
-          if (toggle || close) {
-            const open = Boolean(toggle) && menu?.hasAttribute('hidden');
-            if (open) { menu?.removeAttribute('hidden'); document.body.style.overflow = 'hidden'; }
-            else if (close) { menu?.setAttribute('hidden', ''); document.body.style.overflow = ''; }
-            document.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', open ? 'true' : 'false');
-          }
-        });
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape') { document.querySelector('[data-mobile-navigation]')?.setAttribute('hidden', ''); document.body.style.overflow = ''; document.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', 'false'); }
-        });
+        setLocale(root.dataset.locale || 'en-US');
+        // The shared header dispatches this when a reader picks a language (no per-language URL).
+        document.addEventListener('hagilight:languagechange', (event) => setLocale(event.detail.lang));
       })();
     </script>
     <script>
@@ -138,6 +132,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
 
 <style is:global>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+  .hagilight-header { --hagilight-header-bg: var(--color-surface); --hagilight-header-color: var(--color-fg); --hagilight-header-border: var(--color-border); --hagilight-header-accent: var(--color-accent-surface); --hagilight-header-accent-color: var(--color-on-accent); --hagilight-header-radius: 4px; --hagilight-header-height: var(--header-height); --hagilight-header-width: var(--max-width); }
   :root { --color-bg: var(--background); --color-fg: var(--foreground); --color-muted: var(--muted-foreground); --color-accent: var(--primary-text); --color-accent-surface: var(--primary); --color-on-accent: var(--primary-foreground); --color-surface: var(--card); --color-border: var(--border); --color-accent-soft: color-mix(in srgb, var(--primary) 12%, transparent); --max-width: 1440px; --header-height: 4.5rem; --shadow: var(--shell-panel-shadow); --font-sans: 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; color-scheme: dark; }
   /* Site brand values on top of theme.css. Written as html:root and html.dark so they win over the
      token file whatever the stylesheet order. Light brand: --primary is a light green surface (#BBF7D0) with
